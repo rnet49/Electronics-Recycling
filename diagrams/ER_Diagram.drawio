@@ -1,0 +1,243 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="ERD — База данных">
+    <mxGraphModel dx="1320" dy="1045" grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1320" pageHeight="1045" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="e0" edge="1" parent="1" source="types" target="devices" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#536b7d;strokeWidth=3;endArrow=none;startArrow=none;exitX=0.0;exitY=0.5707;entryX=1.0;entryY=0.4739;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="devices" target="applications" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#536b7d;strokeWidth=3;endArrow=none;startArrow=none;exitX=0.4986;exitY=1.0;entryX=0.4986;entryY=0.0;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="users" target="applications" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#536b7d;strokeWidth=3;endArrow=none;startArrow=none;exitX=1.0;exitY=0.4084;entryX=0.0;entryY=0.2021;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="users" target="applications" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#536b7d;strokeWidth=3;endArrow=none;startArrow=none;exitX=1.0;exitY=0.7382;entryX=0.0;entryY=0.3653;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="applications" target="payments" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#536b7d;strokeWidth=3;endArrow=none;startArrow=none;exitX=0.0;exitY=0.7642;entryX=0.4986;entryY=0.0;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="197" y="610" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="applications" target="outbox" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#536b7d;strokeWidth=3;endArrow=none;startArrow=none;exitX=0.4986;exitY=1.0;entryX=0.4986;entryY=0.0;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="applications" target="register_items" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#536b7d;strokeWidth=3;endArrow=none;startArrow=none;exitX=1.0;exitY=0.4482;entryX=0.0;entryY=0.4696;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="registers" target="register_items" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#536b7d;strokeWidth=3;endArrow=none;startArrow=none;exitX=0.5;exitY=0.0;entryX=0.5;entryY=1.0;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="users" value="" style="rounded=0;html=1;fillColor=#f8fafc;strokeColor=#7891a4;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="15" y="315" width="365" height="191" />
+        </mxCell>
+        <mxCell id="users_title" value="&lt;b&gt;Пользователи&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:20px&quot;&gt;users&lt;/span&gt;" style="rounded=0;html=1;fillColor=#245373;strokeColor=none;fontColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=12;fontSize=27;" vertex="1" parent="users">
+          <mxGeometry as="geometry" x="0" y="0" width="365" height="66" />
+        </mxCell>
+        <mxCell id="users_row0" value="PK id — номер" style="html=1;whiteSpace=wrap;fillColor=#edf3f7;strokeColor=none;fontSize=23;fontColor=#223849;align=left;verticalAlign=middle;spacingLeft=10;fontStyle=1;" vertex="1" parent="users">
+          <mxGeometry as="geometry" x="2" y="66" width="361" height="39" />
+        </mxCell>
+        <mxCell id="users_row1" value="Имя, email, хеш пароля" style="html=1;whiteSpace=wrap;fillColor=#f8fafc;strokeColor=none;fontSize=23;fontColor=#223849;align=left;verticalAlign=middle;spacingLeft=10;fontStyle=0;" vertex="1" parent="users">
+          <mxGeometry as="geometry" x="2" y="105" width="361" height="39" />
+        </mxCell>
+        <mxCell id="users_row2" value="Роль (клиент, сотрудник)" style="html=1;whiteSpace=wrap;fillColor=#edf3f7;strokeColor=none;fontSize=23;fontColor=#223849;align=left;verticalAlign=middle;spacingLeft=10;fontStyle=0;" vertex="1" parent="users">
+          <mxGeometry as="geometry" x="2" y="144" width="361" height="39" />
+        </mxCell>
+        <mxCell id="types" value="" style="rounded=0;html=1;fillColor=#f8fafc;strokeColor=#7891a4;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="935" y="10" width="370" height="191" />
+        </mxCell>
+        <mxCell id="types_title" value="&lt;b&gt;Каталог&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:20px&quot;&gt;device_types&lt;/span&gt;" style="rounded=0;html=1;fillColor=#245373;strokeColor=none;fontColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=12;fontSize=27;" vertex="1" parent="types">
+          <mxGeometry as="geometry" x="0" y="0" width="370" height="66" />
+        </mxCell>
+        <mxCell id="types_row0" value="PK id — номер вида" style="html=1;whiteSpace=wrap;fillColor=#edf3f7;strokeColor=none;fontSize=23;fontColor=#223849;align=left;verticalAlign=middle;spacingLeft=10;fontStyle=1;" vertex="1" parent="types">
+          <mxGeometry as="geometry" x="2" y="66" width="366" height="39" />
+        </mxCell>
+        <mxCell id="types_row1" value="Название вида" style="html=1;whiteSpace=wrap;fillColor=#f8fafc;strokeColor=none;fontSize=23;fontColor=#223849;align=left;verticalAlign=middle;spacingLeft=10;fontStyle=0;" vertex="1" parent="types">
+          <mxGeometry as="geometry" x="2" y="105" width="366" height="39" />
+        </mxCell>
+        <mxCell id="types_row2" value="Базовая цена, правила оценки" style="html=1;whiteSpace=wrap;fillColor=#edf3f7;strokeColor=none;fontSize=21;fontColor=#223849;align=left;verticalAlign=middle;spacingLeft=10;fontStyle=0;" vertex="1" parent="types">
+          <mxGeometry as="geometry" x="2" y="144" width="366" height="39" />
+        </mxCell>
+        <mxCell id="devices" value="" style="rounded=0;html=1;fillColor=#f8fafc;strokeColor=#7891a4;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="475" y="10" width="365" height="230" />
+        </mxCell>
+        <mxCell id="devices_title" value="&lt;b&gt;Устройства&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:20px&quot;&gt;devices&lt;/span&gt;" style="rounded=0;html=1;fillColor=#245373;strokeColor=none;fontColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=12;fontSize=27;" vertex="1" parent="devices">
+          <mxGeometry as="geometry" x="0" y="0" width="365" height="66" />
+        </mxCell>
+        <mxCell id="devices_row0" value="PK id — номер" style="html=1;whiteSpace=wrap;fillColor=#edf3f7;strokeColor=none;fontSize=23;fontColor=#223849;align=left;verticalAlign=middle;spacingLeft=10;fontStyle=1;" vertex="1" parent="devices">
+          <mxGeometry as="geometry" x="2" y="66" width="361" height="39" />
+        </mxCell>
+        <mxCell id="devices_row1" value="FK type_id — вид" style="html=1;whiteSpace=wrap;fillColor=#f8fafc;strokeColor=none;fontSize=23;fontColor=#223849;align=left;verticalAlign=middle;spacingLeft=10;fontStyle=0;" vertex="1" parent="devices">
+          <mxGeometry as="geometry" x="2" y="105" width="361" height="39" />
+        </mxCell>
+        <mxCell id="devices_row2" value="Модель, состояние" style="html=1;whiteSpace=wrap;fillColor=#edf3f7;strokeColor=none;fontSize=23;fontColor=#223849;align=left;verticalAlign=middle;spacingLeft=10;fontStyle=0;" vertex="1" parent="devices">
+          <mxGeometry as="geometry" x="2" y="144" width="361" height="39" />
+        </mxCell>
+        <mxCell id="devices_row3" value="Серийный номер" style="html=1;whiteSpace=wrap;fillColor=#f8fafc;strokeColor=none;fontSize=23;fontColor=#223849;align=left;verticalAlign=middle;spacingLeft=10;fontStyle=0;" vertex="1" parent="devices">
+          <mxGeometry as="geometry" x="2" y="183" width="361" height="39" />
+        </mxCell>
+        <mxCell id="applications" value="" style="rounded=0;html=1;fillColor=#f8fafc;strokeColor=#7891a4;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="475" y="315" width="365" height="386" />
+        </mxCell>
+        <mxCell id="applications_title" value="&lt;b&gt;Заявки&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:20px&quot;&gt;applications&lt;/span&gt;" style="rounded=0;html=1;fillColor=#1769ac;strokeColor=none;fontColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=12;fontSize=27;" vertex="1" parent="applications">
+          <mxGeometry as="geometry" x="0" y="0" width="365" height="66" />
+        </mxCell>
+        <mxCell id="applications_row0" value="PK id — номер заявки" style="html=1;whiteSpace=wrap;fillColor=#edf3f7;strokeColor=none;fontSize=23;fontColor=#223849;align=left;verticalAlign=middle;spacingLeft=10;fontStyle=1;" vertex="1" parent="applications">
+          <mxGeometry as="geometry" x="2" y="66" width="361" height="39" />
+        </mxCell>
+        <mxCell id="applications_row1" value="FK client_id — клиент" style="html=1;whiteSpace=wrap;fillColor=#f8fafc;strokeColor=none;fontSize=23;fontColor=#223849;align=left;verticalAlign=middle;spacingLeft=10;fontStyle=0;" vertex="1" parent="applications">
+          <mxGeometry as="geometry" x="2" y="105" width="361" height="39" />
+        </mxCell>
+        <mxCell id="applications_row2" value="FK assessor_id — оценщик" style="html=1;whiteSpace=wrap;fillColor=#edf3f7;strokeColor=none;fontSize=23;fontColor=#223849;align=left;verticalAlign=middle;spacingLeft=10;fontStyle=0;" vertex="1" parent="applications">
+          <mxGeometry as="geometry" x="2" y="144" width="361" height="39" />
+        </mxCell>
+        <mxCell id="applications_row3" value="FK device_id — устройство" style="html=1;whiteSpace=wrap;fillColor=#f8fafc;strokeColor=none;fontSize=23;fontColor=#223849;align=left;verticalAlign=middle;spacingLeft=10;fontStyle=0;" vertex="1" parent="applications">
+          <mxGeometry as="geometry" x="2" y="183" width="361" height="39" />
+        </mxCell>
+        <mxCell id="applications_row4" value="Статус, маршрут" style="html=1;whiteSpace=wrap;fillColor=#edf3f7;strokeColor=none;fontSize=23;fontColor=#223849;align=left;verticalAlign=middle;spacingLeft=10;fontStyle=0;" vertex="1" parent="applications">
+          <mxGeometry as="geometry" x="2" y="222" width="361" height="39" />
+        </mxCell>
+        <mxCell id="applications_row5" value="Предварительная и итоговая цена" style="html=1;whiteSpace=wrap;fillColor=#f8fafc;strokeColor=none;fontSize=18;fontColor=#223849;align=left;verticalAlign=middle;spacingLeft=10;fontStyle=0;" vertex="1" parent="applications">
+          <mxGeometry as="geometry" x="2" y="261" width="361" height="39" />
+        </mxCell>
+        <mxCell id="applications_row6" value="Согласие клиента, дата" style="html=1;whiteSpace=wrap;fillColor=#edf3f7;strokeColor=none;fontSize=23;fontColor=#223849;align=left;verticalAlign=middle;spacingLeft=10;fontStyle=0;" vertex="1" parent="applications">
+          <mxGeometry as="geometry" x="2" y="300" width="361" height="39" />
+        </mxCell>
+        <mxCell id="applications_row7" value="Комментарий, дата приёма" style="html=1;whiteSpace=wrap;fillColor=#f8fafc;strokeColor=none;fontSize=23;fontColor=#223849;align=left;verticalAlign=middle;spacingLeft=10;fontStyle=0;" vertex="1" parent="applications">
+          <mxGeometry as="geometry" x="2" y="339" width="361" height="39" />
+        </mxCell>
+        <mxCell id="payments" value="" style="rounded=0;html=1;fillColor=#f8fafc;strokeColor=#7891a4;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="15" y="716" width="365" height="230" />
+        </mxCell>
+        <mxCell id="payments_title" value="&lt;b&gt;Выплаты&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:20px&quot;&gt;payments&lt;/span&gt;" style="rounded=0;html=1;fillColor=#245373;strokeColor=none;fontColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=12;fontSize=27;" vertex="1" parent="payments">
+          <mxGeometry as="geometry" x="0" y="0" width="365" height="66" />
+        </mxCell>
+        <mxCell id="payments_row0" value="PK id — номер" style="html=1;whiteSpace=wrap;fillColor=#edf3f7;strokeColor=none;fontSize=23;fontColor=#223849;align=left;verticalAlign=middle;spacingLeft=10;fontStyle=1;" vertex="1" parent="payments">
+          <mxGeometry as="geometry" x="2" y="66" width="361" height="39" />
+        </mxCell>
+        <mxCell id="payments_row1" value="FK application_id — заявка" style="html=1;whiteSpace=wrap;fillColor=#f8fafc;strokeColor=none;fontSize=23;fontColor=#223849;align=left;verticalAlign=middle;spacingLeft=10;fontStyle=0;" vertex="1" parent="payments">
+          <mxGeometry as="geometry" x="2" y="105" width="361" height="39" />
+        </mxCell>
+        <mxCell id="payments_row2" value="Сумма, статус, токен" style="html=1;whiteSpace=wrap;fillColor=#edf3f7;strokeColor=none;fontSize=23;fontColor=#223849;align=left;verticalAlign=middle;spacingLeft=10;fontStyle=0;" vertex="1" parent="payments">
+          <mxGeometry as="geometry" x="2" y="144" width="361" height="39" />
+        </mxCell>
+        <mxCell id="payments_row3" value="Ключ операции, ID выплаты банка" style="html=1;whiteSpace=wrap;fillColor=#f8fafc;strokeColor=none;fontSize=18;fontColor=#223849;align=left;verticalAlign=middle;spacingLeft=10;fontStyle=0;" vertex="1" parent="payments">
+          <mxGeometry as="geometry" x="2" y="183" width="361" height="39" />
+        </mxCell>
+        <mxCell id="outbox" value="" style="rounded=0;html=1;fillColor=#f8fafc;strokeColor=#7891a4;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="475" y="783" width="365" height="230" />
+        </mxCell>
+        <mxCell id="outbox_title" value="&lt;b&gt;Задания&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:20px&quot;&gt;outbox&lt;/span&gt;" style="rounded=0;html=1;fillColor=#245373;strokeColor=none;fontColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=12;fontSize=27;" vertex="1" parent="outbox">
+          <mxGeometry as="geometry" x="0" y="0" width="365" height="66" />
+        </mxCell>
+        <mxCell id="outbox_row0" value="PK id — номер" style="html=1;whiteSpace=wrap;fillColor=#edf3f7;strokeColor=none;fontSize=23;fontColor=#223849;align=left;verticalAlign=middle;spacingLeft=10;fontStyle=1;" vertex="1" parent="outbox">
+          <mxGeometry as="geometry" x="2" y="66" width="361" height="39" />
+        </mxCell>
+        <mxCell id="outbox_row1" value="FK application_id — заявка" style="html=1;whiteSpace=wrap;fillColor=#f8fafc;strokeColor=none;fontSize=23;fontColor=#223849;align=left;verticalAlign=middle;spacingLeft=10;fontStyle=0;" vertex="1" parent="outbox">
+          <mxGeometry as="geometry" x="2" y="105" width="361" height="39" />
+        </mxCell>
+        <mxCell id="outbox_row2" value="Тип, статус, данные" style="html=1;whiteSpace=wrap;fillColor=#edf3f7;strokeColor=none;fontSize=23;fontColor=#223849;align=left;verticalAlign=middle;spacingLeft=10;fontStyle=0;" vertex="1" parent="outbox">
+          <mxGeometry as="geometry" x="2" y="144" width="361" height="39" />
+        </mxCell>
+        <mxCell id="outbox_row3" value="Ключ операции, попытки" style="html=1;whiteSpace=wrap;fillColor=#f8fafc;strokeColor=none;fontSize=23;fontColor=#223849;align=left;verticalAlign=middle;spacingLeft=10;fontStyle=0;" vertex="1" parent="outbox">
+          <mxGeometry as="geometry" x="2" y="183" width="361" height="39" />
+        </mxCell>
+        <mxCell id="register_items" value="" style="rounded=0;html=1;fillColor=#f8fafc;strokeColor=#7891a4;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="935" y="380" width="370" height="230" />
+        </mxCell>
+        <mxCell id="register_items_title" value="&lt;b&gt;Позиции реестра&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:20px&quot;&gt;register_items&lt;/span&gt;" style="rounded=0;html=1;fillColor=#245373;strokeColor=none;fontColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=12;fontSize=27;" vertex="1" parent="register_items">
+          <mxGeometry as="geometry" x="0" y="0" width="370" height="66" />
+        </mxCell>
+        <mxCell id="register_items_row0" value="PK id — номер" style="html=1;whiteSpace=wrap;fillColor=#edf3f7;strokeColor=none;fontSize=23;fontColor=#223849;align=left;verticalAlign=middle;spacingLeft=10;fontStyle=1;" vertex="1" parent="register_items">
+          <mxGeometry as="geometry" x="2" y="66" width="366" height="39" />
+        </mxCell>
+        <mxCell id="register_items_row1" value="FK register_id — реестр" style="html=1;whiteSpace=wrap;fillColor=#f8fafc;strokeColor=none;fontSize=23;fontColor=#223849;align=left;verticalAlign=middle;spacingLeft=10;fontStyle=0;" vertex="1" parent="register_items">
+          <mxGeometry as="geometry" x="2" y="105" width="366" height="39" />
+        </mxCell>
+        <mxCell id="register_items_row2" value="FK application_id — заявка" style="html=1;whiteSpace=wrap;fillColor=#edf3f7;strokeColor=none;fontSize=23;fontColor=#223849;align=left;verticalAlign=middle;spacingLeft=10;fontStyle=0;" vertex="1" parent="register_items">
+          <mxGeometry as="geometry" x="2" y="144" width="366" height="39" />
+        </mxCell>
+        <mxCell id="register_items_row3" value="Способ, дата передачи" style="html=1;whiteSpace=wrap;fillColor=#f8fafc;strokeColor=none;fontSize=23;fontColor=#223849;align=left;verticalAlign=middle;spacingLeft=10;fontStyle=0;" vertex="1" parent="register_items">
+          <mxGeometry as="geometry" x="2" y="183" width="366" height="39" />
+        </mxCell>
+        <mxCell id="registers" value="" style="rounded=0;html=1;fillColor=#f8fafc;strokeColor=#7891a4;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="935" y="755" width="370" height="191" />
+        </mxCell>
+        <mxCell id="registers_title" value="&lt;b&gt;Реестры&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:20px&quot;&gt;recycling_registers&lt;/span&gt;" style="rounded=0;html=1;fillColor=#245373;strokeColor=none;fontColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=12;fontSize=27;" vertex="1" parent="registers">
+          <mxGeometry as="geometry" x="0" y="0" width="370" height="66" />
+        </mxCell>
+        <mxCell id="registers_row0" value="PK id — номер" style="html=1;whiteSpace=wrap;fillColor=#edf3f7;strokeColor=none;fontSize=23;fontColor=#223849;align=left;verticalAlign=middle;spacingLeft=10;fontStyle=1;" vertex="1" parent="registers">
+          <mxGeometry as="geometry" x="2" y="66" width="366" height="39" />
+        </mxCell>
+        <mxCell id="registers_row1" value="Номер у партнёра" style="html=1;whiteSpace=wrap;fillColor=#f8fafc;strokeColor=none;fontSize=23;fontColor=#223849;align=left;verticalAlign=middle;spacingLeft=10;fontStyle=0;" vertex="1" parent="registers">
+          <mxGeometry as="geometry" x="2" y="105" width="366" height="39" />
+        </mxCell>
+        <mxCell id="registers_row2" value="Статус, дата" style="html=1;whiteSpace=wrap;fillColor=#edf3f7;strokeColor=none;fontSize=23;fontColor=#223849;align=left;verticalAlign=middle;spacingLeft=10;fontStyle=0;" vertex="1" parent="registers">
+          <mxGeometry as="geometry" x="2" y="144" width="366" height="39" />
+        </mxCell>
+        <mxCell id="l0_0" value="1" style="text;html=1;fillColor=#ffffff;strokeColor=none;align=left;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#304d64;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="912" y="91" width="25" height="25" />
+        </mxCell>
+        <mxCell id="l0_1" value="0..N" style="text;html=1;fillColor=#ffffff;strokeColor=none;align=left;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#304d64;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="843" y="91" width="57" height="25" />
+        </mxCell>
+        <mxCell id="l1_0" value="1" style="text;html=1;fillColor=#ffffff;strokeColor=none;align=left;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#304d64;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="667" y="245" width="25" height="25" />
+        </mxCell>
+        <mxCell id="l1_1" value="1" style="text;html=1;fillColor=#ffffff;strokeColor=none;align=left;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#304d64;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="667" y="287" width="25" height="25" />
+        </mxCell>
+        <mxCell id="l2_0" value="1" style="text;html=1;fillColor=#ffffff;strokeColor=none;align=left;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#304d64;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="383" y="367" width="25" height="25" />
+        </mxCell>
+        <mxCell id="l2_1" value="0..N" style="text;html=1;fillColor=#ffffff;strokeColor=none;align=left;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#304d64;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="414" y="367" width="57" height="25" />
+        </mxCell>
+        <mxCell id="l3_0" value="0..1" style="text;html=1;fillColor=#ffffff;strokeColor=none;align=left;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#304d64;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="382" y="430" width="55" height="25" />
+        </mxCell>
+        <mxCell id="l3_1" value="0..N" style="text;html=1;fillColor=#ffffff;strokeColor=none;align=left;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#304d64;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="422" y="457" width="57" height="25" />
+        </mxCell>
+        <mxCell id="l4_0" value="1" style="text;html=1;fillColor=#ffffff;strokeColor=none;align=left;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#304d64;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="445" y="580" width="25" height="25" />
+        </mxCell>
+        <mxCell id="l4_1" value="0..1" style="text;html=1;fillColor=#ffffff;strokeColor=none;align=left;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#304d64;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="203" y="681" width="55" height="25" />
+        </mxCell>
+        <mxCell id="l5_0" value="1" style="text;html=1;fillColor=#ffffff;strokeColor=none;align=left;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#304d64;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="667" y="704" width="25" height="25" />
+        </mxCell>
+        <mxCell id="l5_1" value="0..N" style="text;html=1;fillColor=#ffffff;strokeColor=none;align=left;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#304d64;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="667" y="753" width="57" height="25" />
+        </mxCell>
+        <mxCell id="l6_0" value="1" style="text;html=1;fillColor=#ffffff;strokeColor=none;align=left;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#304d64;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="843" y="462" width="25" height="25" />
+        </mxCell>
+        <mxCell id="l6_1" value="0..1" style="text;html=1;fillColor=#ffffff;strokeColor=none;align=left;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#304d64;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="876" y="462" width="55" height="25" />
+        </mxCell>
+        <mxCell id="l7_0" value="1" style="text;html=1;fillColor=#ffffff;strokeColor=none;align=left;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#304d64;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1128" y="720" width="25" height="25" />
+        </mxCell>
+        <mxCell id="l7_1" value="1..N" style="text;html=1;fillColor=#ffffff;strokeColor=none;align=left;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#304d64;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1128" y="613" width="57" height="25" />
+        </mxCell>
+        <mxCell id="role0" value="клиент" style="text;html=1;fillColor=none;strokeColor=none;fontSize=17;align=left;verticalAlign=middle;fontColor=#304d64;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="397" y="401" width="90" height="20" />
+        </mxCell>
+        <mxCell id="role1" value="оценщик" style="text;html=1;fillColor=none;strokeColor=none;fontSize=17;align=left;verticalAlign=middle;fontColor=#304d64;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="384" y="481" width="90" height="20" />
+        </mxCell>
+        <mxCell id="legend" value="&lt;b&gt;PK — уникальный номер&lt;/b&gt;&lt;br&gt;FK — ссылка на другую таблицу" style="text;html=1;fillColor=none;strokeColor=none;fontSize=23;align=left;verticalAlign=middle;fontColor=#304d64;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="15" y="966" width="435" height="66" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

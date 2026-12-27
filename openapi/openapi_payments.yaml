@@ -1,0 +1,146 @@
+openapi: 3.0.3
+info:
+  title: API платёжного провайдера
+  version: 1.0.0
+  description: 'Учебный контракт внешнего сервиса. Только фоновый обработчик. Реальные банковские реквизиты
+    не передаются: используется токен.'
+servers:
+- url: https://payments.example/api/v1
+  description: Учебный пример, сервер не развёрнут
+security:
+- bearerAuth: []
+paths:
+  /payments:
+    post:
+      summary: Перечислить деньги за устройство
+      description: Обработчик отправляет сумму и токен. Один ключ соответствует одной операции; при повторе
+        того же запроса возвращается исходный результат. SUCCESS означает подтверждённую выплату, FAILED
+        — окончательный отказ; при 503 операция повторяется с прежним ключом.
+      operationId: createPayment
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 128
+        description: Один и тот же ключ при повторе той же операции.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PaymentRequest'
+            example:
+              applicationId: 11111111-1111-4111-8111-111111111111
+              amountRub: 4000
+              paymentToken: demo-payment-token
+      responses:
+        '200':
+          description: Результат операции
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentResult'
+              example:
+                paymentId: 55555555-5555-4555-8555-555555555555
+                status: SUCCESS
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '503':
+          $ref: '#/components/responses/Error503'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    Error:
+      type: object
+      properties:
+        message:
+          type: string
+      required:
+      - message
+      additionalProperties: false
+    PaymentRequest:
+      type: object
+      properties:
+        applicationId:
+          type: string
+          format: uuid
+        amountRub:
+          type: integer
+          minimum: 1
+        paymentToken:
+          type: string
+          minLength: 1
+      required:
+      - applicationId
+      - amountRub
+      - paymentToken
+      additionalProperties: false
+    PaymentResult:
+      type: object
+      properties:
+        paymentId:
+          type: string
+          format: uuid
+        status:
+          type: string
+          enum:
+          - SUCCESS
+          - FAILED
+      required:
+      - paymentId
+      - status
+      additionalProperties: false
+  responses:
+    Error400:
+      description: Некорректные данные
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            message: Некорректные данные
+    Error401:
+      description: Требуется вход
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            message: Требуется вход
+    Error403:
+      description: Недостаточно прав
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            message: Недостаточно прав
+    Error409:
+      description: Операция недоступна в текущем состоянии
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            message: Операция недоступна в текущем состоянии
+    Error503:
+      description: Сервис временно недоступен
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            message: Сервис временно недоступен

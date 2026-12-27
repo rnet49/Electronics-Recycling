@@ -1,0 +1,159 @@
+openapi: 3.0.3
+info:
+  title: API партнёра по переработке
+  version: 1.0.0
+  description: Учебный контракт передачи списка устройств. Только фоновый обработчик. Подтверждение списка
+    не означает физическую переработку.
+servers:
+- url: https://recycling.example/api/v1
+  description: Учебный пример, сервер не развёрнут
+security:
+- bearerAuth: []
+paths:
+  /recycling-registers:
+    post:
+      summary: Передать список устройств
+      description: Обработчик передаёт устройства только при зафиксированном согласии клиента. Повтор
+        того же ключа не создаёт второй реестр. После подтверждения API обновляет статус заявки до REGISTER_ACCEPTED;
+        фактическую передачу подтверждает оценщик.
+      operationId: sendRecyclingRegister
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 128
+        description: Один и тот же ключ при повторе той же операции.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+            example:
+              devices:
+              - applicationId: 11111111-1111-4111-8111-111111111111
+                deviceId: 22222222-2222-4222-8222-222222222222
+                method: RECYCLE
+      responses:
+        '200':
+          description: Список принят
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegisterResult'
+              example:
+                registerId: 44444444-4444-4444-8444-444444444444
+                status: ACCEPTED
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '503':
+          $ref: '#/components/responses/Error503'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    Error:
+      type: object
+      properties:
+        message:
+          type: string
+      required:
+      - message
+      additionalProperties: false
+    Device:
+      type: object
+      properties:
+        applicationId:
+          type: string
+          format: uuid
+        deviceId:
+          type: string
+          format: uuid
+        method:
+          type: string
+          enum:
+          - RECYCLE
+          - DISPOSE
+      required:
+      - applicationId
+      - deviceId
+      - method
+      additionalProperties: false
+    RegisterRequest:
+      type: object
+      properties:
+        devices:
+          type: array
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/Device'
+      required:
+      - devices
+      additionalProperties: false
+    RegisterResult:
+      type: object
+      properties:
+        registerId:
+          type: string
+          format: uuid
+        status:
+          type: string
+          enum:
+          - ACCEPTED
+      required:
+      - registerId
+      - status
+      additionalProperties: false
+  responses:
+    Error400:
+      description: Некорректные данные
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            message: Некорректные данные
+    Error401:
+      description: Требуется вход
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            message: Требуется вход
+    Error403:
+      description: Недостаточно прав
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            message: Недостаточно прав
+    Error409:
+      description: Операция недоступна в текущем состоянии
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            message: Операция недоступна в текущем состоянии
+    Error503:
+      description: Сервис временно недоступен
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            message: Сервис временно недоступен
